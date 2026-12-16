@@ -23,6 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Use older LLVM (Windows only)
+        if: runner.os == 'Windows'
+        run: choco install llvm --version=19.1.7 --allow-downgrade -y
+
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
